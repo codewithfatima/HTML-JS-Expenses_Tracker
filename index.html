@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+     * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: #0f172a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+/* Title & Card Top Header */
+h2 {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  padding: 28px 28px 20px;
+  border-radius: 20px 20px 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  border-bottom: 1px solid #f1f5f9;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.05);
+}
+
+/* Input & Button Section */
+#amountInput {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  padding: 16px 28px;
+  font-size: 1rem;
+  color: #0f172a;
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+  outline: none;
+  transition: background-color 0.2s ease;
+}
+
+#amountInput::placeholder {
+  color: #94a3b8;
+}
+
+#amountInput:focus {
+  background-color: #f8fafc;
+}
+
+#addBtn {
+  width: 100%;
+  max-width: 460px;
+  padding: 14px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+#addBtn:hover {
+  opacity: 0.95;
+}
+
+#addBtn:active {
+  transform: scale(0.995);
+}
+
+/* Stat Rows */
+p {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  padding: 16px 28px;
+  font-size: 0.92rem;
+  color: #475569;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Give the second stat row rounded bottom corners when the list is empty */
+p:last-of-type {
+  border-radius: 0 0 20px 20px;
+  border-bottom: none;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.06);
+}
+
+#totalOut,
+#highCountOut {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Expense Entries List */
+#expenseList {
+  list-style: none;
+  width: 100%;
+  max-width: 460px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#expenseList li {
+  background: #ffffff;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  font-weight: 600;
+  font-size: 1rem;
+  color: #1e293b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeIn 0.25s ease-out;
+}
+
+#expenseList li::before {
+  content: "Expense";
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+    </style>
+  </head>
+  <body>
+    <!-- body of the expense tracker -->
+
+    <h2>Expense Tracker</h2>
+
+    <input id="amountInput" type="number" placeholder="Enter amount" />
+    <button id="addBtn">Add Expense</button>
+
+    <p>Total Spent: <strong id="totalOut">0</strong></p>
+    <p>High Expenses (100 or more): <strong id="highCountOut">0</strong></p>
+
+    <ul id="expenseList"></ul>
+
+    <script>
+      const amountInput = document.getElementById("amountInput");
+      const addBtns = document.getElementById("addBtn");
+      const totalOut = document.getElementById("totalOut");
+      const highCountOut = document.getElementById("highCountOut");
+      const expenseList = document.getElementById("expenseList");
+      const expenses = [];
+
+      addBtns.addEventListener("click", function () {
+        const readInput = Number(amountInput.value);
+
+        if (readInput <= 0) {
+          alert("PLz Enter a vaild amount");
+          return;
+        }
+
+        const li = document.createElement("li");
+        li.innerHTML = readInput;
+
+        expenses.push(readInput);
+        expenseList.appendChild(li);
+        amountInput.value = "";
+
+        updatePage();
+      });
+
+      function updatePage() {
+        let total = 0;
+        let highOrer = 0;
+
+        for (let i = 0; i < expenses.length; i++) {
+          if (expenses[i] >= 100) {
+            highOrer = highOrer + expenses[i];
+          } else {
+            total = total + expenses[i];
+          }
+          highCountOut.innerText = highOrer;
+          totalOut.innerText = total;
+        }
+      }
+    </script>
+  </body>
+</html>
